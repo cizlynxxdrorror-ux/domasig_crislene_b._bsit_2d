@@ -1,0 +1,50 @@
+import heapq
+
+class PriorityScheduler:
+
+    def __init__(self):
+        self.jobs = []
+        self.counter = 0
+
+    def add_job(self, job_name, priority):
+        heapq.heappush(
+            self.jobs,
+            (-priority, self.counter, job_name)
+        )
+
+        self.counter += 1
+
+        print("Added Job:", job_name,
+              "| Priority:", priority)
+
+    def release_job(self):
+
+        if not self.jobs:
+            print("No jobs available!")
+            return None
+
+        priority, order, job_name = heapq.heappop(self.jobs)
+
+        print("Released Job:", job_name)
+
+        return job_name
+
+    def display_jobs(self):
+        print("Jobs Remaining:")
+
+        for priority, order, job in sorted(self.jobs):
+            print(job, "- Priority:", -priority)
+
+
+
+scheduler = PriorityScheduler()
+
+scheduler.add_job("Assignment", 2)
+scheduler.add_job("Research", 5)
+scheduler.add_job("Programming", 4)
+scheduler.add_job("Presentation", 3)
+
+print("\nPriority Release Order:")
+
+while scheduler.jobs:
+    scheduler.release_job()
