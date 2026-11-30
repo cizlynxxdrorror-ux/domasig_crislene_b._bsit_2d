@@ -1,0 +1,39 @@
+class MinHeap:
+    def __init__(self):
+        self.heap = []
+
+    def insert(self, value):
+        self.heap.append(value)
+        self.heap.sort()
+
+    def peek(self):
+        if not self.heap:
+            return None
+        return self.heap[0]
+
+    def extract(self):
+        if not self.heap:
+            return None
+        return self.heap.pop(0)
+
+    def size(self):
+        return len(self.heap)
+
+
+# Testing Min-Heap
+min_heap = MinHeap()
+
+numbers = [5, 9, 11, 14, 19, 17, 18, 13]
+
+for num in numbers:
+    min_heap.insert(num)
+
+print("Min-Heap:", min_heap.heap)
+print("Peek:", min_heap.peek())
+print("Size:", min_heap.size())
+
+print("Extracted values:")
+while min_heap.size() > 0:
+    print(min_heap.extract(), end=" ")
+
+print()
