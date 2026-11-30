@@ -1,0 +1,29 @@
+import heapq
+
+def kth_largest(numbers, k):
+
+    if k <= 0 or k > len(numbers):
+        return None
+
+    min_heap = []
+
+    for num in numbers:
+        heapq.heappush(min_heap, num)
+
+        if len(min_heap) > k:
+            heapq.heappop(min_heap)
+
+    return min_heap[0]
+
+
+
+numbers = [3, 2, 1, 5, 6, 4]
+k = 2
+
+result = kth_largest(numbers, k)
+
+print("Numbers:", numbers)
+print("K:", k)
+print("Kth Largest Element:", result)
+
+print("Verification:", sorted(numbers, reverse=True)[k-1])
